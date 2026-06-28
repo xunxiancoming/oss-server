@@ -1,0 +1,212 @@
+{
+  "info": {
+    "name": "OSS Server",
+    "description": "MinIO / S3 兼容的对象存储服务 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "bucket",
+      "value": "my-bucket",
+      "type": "string"
+    },
+    {
+      "key": "objectKey",
+      "value": "example.txt",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Buckets",
+      "item": [
+        {
+          "name": "List Buckets",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/buckets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "buckets"]
+            }
+          }
+        },
+        {
+          "name": "Create Bucket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bucket\": \"{{bucket}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/buckets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "buckets"]
+            }
+          }
+        },
+        {
+          "name": "Delete Bucket",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/buckets/{{bucket}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "buckets", "{{bucket}}"]
+            }
+          }
+        },
+        {
+          "name": "Check Bucket Exists",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/buckets/{{bucket}}/exists",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "buckets", "{{bucket}}", "exists"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Objects",
+      "item": [
+        {
+          "name": "List Objects",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}?prefix=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}"],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "",
+                  "description": "可选：按前缀过滤对象"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Object",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "要上传的文件"
+                },
+                {
+                  "key": "key",
+                  "type": "text",
+                  "value": "",
+                  "description": "可选：自定义对象键名，默认使用文件名"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}", "upload"]
+            }
+          }
+        },
+        {
+          "name": "Download Object",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}/download/{{objectKey}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}", "download", "{{objectKey}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Object",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}/{{objectKey}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}", "{{objectKey}}"]
+            }
+          }
+        },
+        {
+          "name": "Copy Object",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"source-file.txt\",\n  \"dest\": \"dest-file.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}/copy",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}", "copy"]
+            }
+          }
+        },
+        {
+          "name": "Generate Presigned URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"{{objectKey}}\",\n  \"expiresIn\": 3600\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/objects/{{bucket}}/presigned",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "objects", "{{bucket}}", "presigned"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
